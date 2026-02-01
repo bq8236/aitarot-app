@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>수요 AI타로</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Quicksand:wght@300;400;600&family=Noto+Sans+KR:wght@300;400;700&family=Noto+Sans+JP:wght@300;400;700&family=Noto+Sans+SC:wght@300;400;700&family=Noto+Sans+Arabic:wght@300;400;700&display=swap');
+        
+        body {
+            font-family: 'Quicksand', 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans SC', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        [dir="rtl"] {
+            font-family: 'Noto Sans Arabic', 'Quicksand', sans-serif;
+        }
+        
+        h1, h2, h3, .font-mystic {
+            font-family: 'Cinzel', serif;
+        }
+
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+
+        .tarot-card-inner {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            position: relative;
+        }
+
+        .tarot-card-flip .tarot-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .tarot-card-front, .tarot-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+            inset: 0;
+        }
+
+        .tarot-card-back {
+            transform: rotateY(180deg);
+        }
+
+        .animate-fadeIn {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-slideUp {
+            animation: slideUp 0.5s ease-out forwards;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Vortex Shuffle Animations */
+        @keyframes vortex-swirl {
+          0% { transform: rotate(0deg) translate(0, 0) scale(1); opacity: 0; }
+          20% { opacity: 0.8; }
+          50% { transform: rotate(180deg) translate(80px, -40px) scale(1.1); }
+          100% { transform: rotate(360deg) translate(0, 0) scale(1); opacity: 0; }
+        }
+
+        @keyframes vortex-swirl-alt {
+          0% { transform: rotate(0deg) translate(0, 0) scale(1); opacity: 0; }
+          20% { opacity: 0.6; }
+          50% { transform: rotate(-180deg) translate(-100px, 60px) scale(0.9); }
+          100% { transform: rotate(-360deg) translate(0, 0) scale(1); opacity: 0; }
+        }
+
+        @keyframes core-pulse {
+          0%, 100% { transform: scale(1); filter: blur(40px); opacity: 0.3; }
+          50% { transform: scale(1.5); filter: blur(60px); opacity: 0.6; }
+        }
+
+        @keyframes float-particle {
+          0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+          50% { opacity: 1; }
+          100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        .animate-vortex {
+          animation: vortex-swirl 1.5s ease-in-out infinite;
+        }
+        .animate-vortex-alt {
+          animation: vortex-swirl-alt 2s ease-in-out infinite;
+        }
+        .animate-core {
+          animation: core-pulse 3s ease-in-out infinite;
+        }
+        .animate-particle {
+          animation: float-particle 2s linear infinite;
+        }
+
+        /* Custom Scrollbar for Mystic Feel */
+        ::-webkit-scrollbar {
+          width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+          background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+          background: #1e293b;
+          border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+          background: #e94560;
+        }
+
+        /* Language Dropdown Custom Styling */
+        .lang-select {
+          appearance: none;
+          background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+          background-repeat: no-repeat;
+          background-position: right 0.5rem center;
+          background-size: 1em;
+        }
+        [dir="rtl"] .lang-select {
+          background-position: left 0.5rem center;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "@google/genai": "https://esm.sh/@google/genai@^1.39.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
